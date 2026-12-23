@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>연결 중</title>
+</head>
+<body>
+<p id="text">로그인을 마무리하고 있습니다.</p>
+<noscript><p>이 화면에서 멈추면 브라우저의 자바스크립트를 켜고 처음부터 다시 로그인해 주세요.</p></noscript>
+<script>
+// 테슬라가 돌려준 ? 뒤를 그대로 연결 창구로 넘긴다. 넘길 곳은 여기 적은 하나뿐이다(주소로 받지 않는다).
+if (location.search.length > 1) location.replace("https://connect.kwangsiklee.com:8888/connect/done" + location.search);
+else document.getElementById("text").textContent = "이 주소는 로그인할 때만 씁니다. 앱에서 로그인을 시작해 주세요.";
+</script>
+</body>
+</html>
