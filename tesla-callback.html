@@ -11,8 +11,13 @@
 <p id="text">로그인을 마무리하고 있습니다.</p>
 <noscript><p>이 화면에서 멈추면 브라우저의 자바스크립트를 켜고 처음부터 다시 로그인해 주세요.</p></noscript>
 <script>
-// 테슬라가 돌려준 ? 뒤를 그대로 연결 창구로 넘긴다. 넘길 곳은 여기 적은 하나뿐이다(주소로 받지 않는다).
-if (location.search.length > 1) location.replace("https://connect.kwangsiklee.com:8888/connect/done" + location.search);
+// 테슬라가 돌려준 ? 뒤를 그대로 넘긴다. 넘길 곳은 여기 적은 둘뿐이고 주소로 받지 않는다.
+// alf 가 시작한 로그인은 state 가 「alf.」 으로 시작한다. 나머지는 모두 연결 창구의 것이다.
+const query = new URLSearchParams(location.search);
+const to = (query.get("state") || "").startsWith("alf.")
+  ? "https://alf.kwangsiklee.com:8888/api/connect/tesla/callback"
+  : "https://connect.kwangsiklee.com:8888/connect/done";
+if (location.search.length > 1) location.replace(to + location.search);
 else document.getElementById("text").textContent = "이 주소는 로그인할 때만 씁니다. 앱에서 로그인을 시작해 주세요.";
 </script>
 </body>
